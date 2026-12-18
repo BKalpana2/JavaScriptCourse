@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Application</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        #result {
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>JavaScript Quiz</h2>
+
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <p id="result"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()" style="display:none">
+        Next Question
+    </button>
+
+    <button id="restartBtn" onclick="restartQuiz()" style="display:none">
+        Restart Quiz
+    </button>
+
+</div>
+
+<script>
+
+const questions = [
+    {
+        question: "Which language is used for web development?",
+        options: ["Java", "JavaScript", "Python", "C"],
+        answer: "JavaScript"
+    },
+    {
+        question: "Which keyword declares a variable?",
+        options: ["let", "print", "display", "echo"],
+        answer: "let"
+    },
+    {
+        question: "Which method selects an HTML element by ID?",
+        options: ["query()", "getElementById()", "select()", "getID()"],
+        answer: "getElementById()"
+    },
+    {
+        question: "Which symbol is used for strict equality?",
+        options: ["=", "==", "===", "!="],
+        answer: "==="
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function displayQuestion() {
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("question").innerText = q.question;
+
+    let options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach(function(option) {
+
+        let button = document.createElement("button");
+
+        button.innerText = option;
+
+        button.onclick = function() {
+            checkAnswer(option);
+        };
+
+        options.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected) {
+
+    let correct = questions[currentQuestion].answer;
+
+    if (selected === correct) {
+        score++;
+        document.getElementById("result").innerText = "Correct Answer!";
+    }
+    else {
+        document.getElementById("result").innerText =
+            "Wrong! Correct Answer: " + correct;
+    }
+
+    document.querySelectorAll("#options button").forEach(function(button) {
+        button.disabled = true;
+    });
+
+    document.getElementById("nextBtn").style.display = "block";
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    document.getElementById("result").innerText = "";
+
+    if (currentQuestion < questions.length) {
+        displayQuestion();
+    }
+    else {
+        showResult();
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("question").innerText = "Quiz Completed!";
+
+    document.getElementById("options").innerHTML = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("result").innerText =
+        "Your Score: " + score + "/" + questions.length;
+
+    document.getElementById("restartBtn").style.display = "block";
+
+}
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("result").innerText = "";
+
+    document.getElementById("restartBtn").style.display = "none";
+
+    displayQuestion();
+
+}
+
+displayQuestion();
+
+</script>
+
+</body>
+</html>
