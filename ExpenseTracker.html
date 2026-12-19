@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        li {
+            background: #eee;
+            padding: 12px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Expense Tracker</h2>
+
+    <input type="text" id="expenseName" placeholder="Expense Name">
+
+    <input type="number" id="expenseAmount" placeholder="Amount">
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h3>Expense List</h3>
+
+    <ul id="expenseList"></ul>
+
+    <p class="total">
+        Total: ₹<span id="total">0</span>
+    </p>
+
+</div>
+
+<script>
+
+let expenses = [];
+
+function addExpense() {
+
+    let name = document.getElementById("expenseName").value.trim();
+
+    let amount = Number(document.getElementById("expenseAmount").value);
+
+    if (name === "" || amount <= 0) {
+        alert("Please enter valid expense details");
+        return;
+    }
+
+    let expense = {
+        id: Date.now(),
+        name: name,
+        amount: amount
+    };
+
+    expenses.push(expense);
+
+    displayExpenses();
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+}
+
+function displayExpenses() {
+
+    let list = document.getElementById("expenseList");
+
+    list.innerHTML = "";
+
+    let total = 0;
+
+    expenses.forEach(function(expense) {
+
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            ${expense.name} - ₹${expense.amount}
+            <button class="delete" onclick="deleteExpense(${expense.id})">
+                Delete
+            </button>
+        `;
+
+        list.appendChild(li);
+
+        total += expense.amount;
+
+    });
+
+    document.getElementById("total").innerText = total;
+
+}
+
+function deleteExpense(id) {
+
+    expenses = expenses.filter(function(expense) {
+        return expense.id !== id;
+    });
+
+    displayExpenses();
+
+}
+
+</script>
+
+</body>
+</html>
