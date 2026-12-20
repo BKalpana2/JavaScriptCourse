@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Generator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0e7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #4f46e5;
+        }
+
+        select, button {
+            padding: 12px;
+            margin: 10px;
+            width: 90%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        #emoji {
+            font-size: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>How's Your Mood? 🌈</h1>
+
+        <select id="mood">
+            <option value="">Select Your Mood</option>
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="angry">Angry</option>
+            <option value="excited">Excited</option>
+            <option value="tired">Tired</option>
+        </select>
+
+        <button onclick="showMood()">Check My Mood</button>
+
+        <div id="result">
+            <div id="emoji">😊</div>
+            <p id="message">Your result will appear here!</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        function showMood() {
+
+            let mood = document.getElementById("mood").value;
+
+            let messages = {
+                happy: ["Keep smiling!", "Happiness looks good on you!"],
+                sad: ["Every day is a new beginning!", "Stay strong!"],
+                angry: ["Take a deep breath!", "Relax and stay calm!"],
+                excited: ["Keep that energy alive!", "Amazing things are coming!"],
+                tired: ["Take some rest!", "You deserve a break!"]
+            };
+
+            let emojis = {
+                happy: "😄",
+                sad: "🥺",
+                angry: "😡",
+                excited: "🤩",
+                tired: "😴"
+            };
+
+            if (mood === "") {
+                alert("Please select your mood!");
+                return;
+            }
+
+            let random = Math.floor(Math.random() * messages[mood].length);
+
+            document.getElementById("emoji").innerText = emojis[mood];
+
+            document.getElementById("message").innerText =
+                messages[mood][random];
+
+        }
+
+    </script>
+
+</body>
+</html>
