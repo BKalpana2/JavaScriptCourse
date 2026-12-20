@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compliment Generator</title>
+   
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: #e0f2fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #aaa;
+}
+
+h1 {
+    color: #2563eb;
+}
+
+p {
+    font-size: 20px;
+    margin: 30px 0;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+</style>
+<body>
+
+    <div class="container">
+        <h1>✨ Daily Positivity ✨</h1>
+
+        <p id="compliment">Click below to get a compliment!</p>
+
+        <button onclick="generateCompliment()">
+            Generate Compliment
+        </button>
+    </div>
+
+    <script>
+        let compliments = [
+    "You are amazing! 🌟",
+    "You have a beautiful smile! 😊",
+    "You can achieve anything! 🚀",
+    "Your hard work will pay off! 💪",
+    "You make the world better! ❤️",
+    "Believe in yourself! ✨",
+    "You are stronger than you think! 🔥"
+];
+
+let colors = [
+    "#e0f2fe",
+    "#fce7f3",
+    "#dcfce7",
+    "#fef3c7",
+    "#ede9fe"
+];
+
+function generateCompliment() {
+
+    let randomIndex = Math.floor(
+        Math.random() * compliments.length
+    );
+
+    document.getElementById("compliment").innerText =
+        compliments[randomIndex];
+
+    let randomColor = Math.floor(
+        Math.random() * colors.length
+    );
+
+    document.body.style.backgroundColor =
+        colors[randomColor];
+}
+    </script>
+</body>
+</html>
