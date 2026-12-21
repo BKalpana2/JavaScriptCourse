@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Decision Maker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px;
+            margin: 8px 3px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        ul {
+            text-align: left;
+        }
+
+        li {
+            margin: 8px;
+        }
+
+        #result {
+            color: #16a34a;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🤔 Decision Maker</h1>
+
+        <p>Can't decide? Let JavaScript choose!</p>
+
+        <input type="text" id="choice" placeholder="Enter your choice">
+
+        <button onclick="addChoice()">Add</button>
+
+        <ul id="choiceList"></ul>
+
+        <button onclick="makeDecision()">Decide For Me!</button>
+
+        <button onclick="resetChoices()">Reset</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let choices = [];
+
+        function addChoice() {
+
+            let input = document.getElementById("choice");
+
+            let value = input.value.trim();
+
+            if (value === "") {
+                alert("Please enter a choice!");
+                return;
+            }
+
+            choices.push(value);
+
+            let li = document.createElement("li");
+
+            li.innerText = value;
+
+            document.getElementById("choiceList").appendChild(li);
+
+            input.value = "";
+
+        }
+
+        function makeDecision() {
+
+            if (choices.length === 0) {
+                alert("Please add some choices first!");
+                return;
+            }
+
+            let randomIndex = Math.floor(Math.random() * choices.length);
+
+            let selected = choices[randomIndex];
+
+            document.getElementById("result").innerText =
+                "Your Decision: " + selected + " 🎉";
+
+        }
+
+        function resetChoices() {
+
+            choices = [];
+
+            document.getElementById("choiceList").innerHTML = "";
+
+            document.getElementById("result").innerText = "";
+
+        }
+
+    </script>
+
+</body>
+</html>
