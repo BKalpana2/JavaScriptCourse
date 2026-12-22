@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost & Found Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+            text-align: center;
+        }
+
+        h1 {
+            color: #0369a1;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 11px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 8px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        .item {
+            background: #f0f9ff;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        #items {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔍 Lost & Found</h1>
+
+    <p>Report an item and help find it!</p>
+
+    <input type="text" id="itemName" placeholder="Enter item name">
+
+    <input type="text" id="location" placeholder="Enter location">
+
+    <select id="status">
+        <option value="Lost">Lost Item</option>
+        <option value="Found">Found Item</option>
+    </select>
+
+    <button onclick="addItem()">Add Item</button>
+
+    <hr>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search items..."
+        oninput="displayItems()"
+    >
+
+    <div id="items"></div>
+
+</div>
+
+<script>
+
+    let itemList = [];
+
+    function addItem() {
+
+        let name = document.getElementById("itemName").value.trim();
+        let location = document.getElementById("location").value.trim();
+        let status = document.getElementById("status").value;
+
+        if (name === "" || location === "") {
+            alert("Please enter all details!");
+            return;
+        }
+
+        let item = {
+            name: name,
+            location: location,
+            status: status
+        };
+
+        itemList.push(item);
+
+        document.getElementById("itemName").value = "";
+        document.getElementById("location").value = "";
+
+        displayItems();
+
+    }
+
+    function displayItems() {
+
+        let search = document.getElementById("search").value.toLowerCase();
+
+        let container = document.getElementById("items");
+
+        container.innerHTML = "";
+
+        let filteredItems = itemList.filter(item =>
+            item.name.toLowerCase().includes(search)
+        );
+
+        if (filteredItems.length === 0) {
+            container.innerHTML = "<p>No items found!</p>";
+            return;
+        }
+
+        filteredItems.forEach(item => {
+
+            let index = itemList.indexOf(item);
+
+            let div = document.createElement("div");
+
+            div.className = "item";
+
+            div.innerHTML = `
+                <h3>${item.name}</h3>
+                <p>📍 Location: ${item.location}</p>
+                <p>📌 Status: ${item.status}</p>
+                <button class="delete" onclick="deleteItem(${index})">
+                    Delete
+                </button>
+            `;
+
+            container.appendChild(div);
+
+        });
+
+    }
+
+    function deleteItem(index) {
+
+        itemList.splice(index, 1);
+
+        displayItems();
+
+    }
+
+</script>
+
+</body>
+</html>
