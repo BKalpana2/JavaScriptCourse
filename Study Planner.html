@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Study Planner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fdfa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #0f766e;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #0d9488;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #115e59;
+        }
+
+        .subject {
+            background: #ccfbf1;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        #summary {
+            color: #0f766e;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Study Planner</h1>
+
+    <p>Plan your study time smartly!</p>
+
+    <input type="text" id="subject" placeholder="Enter subject name">
+
+    <input type="number" id="hours" placeholder="Study duration (hours)" min="1">
+
+    <button onclick="addSubject()">Add Subject</button>
+
+    <div id="subjectList"></div>
+
+    <div id="summary">
+        Total Study Hours: 0
+    </div>
+
+</div>
+
+<script>
+
+    let subjects = [];
+
+    function addSubject() {
+
+        let name = document.getElementById("subject").value.trim();
+
+        let hoursValue = document.getElementById("hours").value;
+
+        let hours = Number(hoursValue);
+
+        if (name === "" || hoursValue === "" || !Number.isFinite(hours) || hours <= 0) {
+
+            alert("Please enter a valid subject and study duration!");
+
+            return;
+        }
+
+        subjects.push({
+            name: name,
+            hours: hours,
+            completed: false
+        });
+
+        document.getElementById("subject").value = "";
+
+        document.getElementById("hours").value = "";
+
+        displaySubjects();
+
+    }
+
+    function displaySubjects() {
+
+        let list = document.getElementById("subjectList");
+
+        list.innerHTML = "";
+
+        subjects.forEach((subject, index) => {
+
+            let div = document.createElement("div");
+
+            div.className = "subject";
+
+            div.innerHTML = `
+                <h3 class="${subject.completed ? 'completed' : ''}">
+                    ${subject.name}
+                </h3>
+
+                <p>⏰ ${subject.hours} Hours</p>
+
+                <button onclick="completeSubject(${index})">
+                    ${subject.completed ? "Undo" : "Completed"}
+                </button>
+
+                <button class="delete" onclick="deleteSubject(${index})">
+                    Delete
+                </button>
+            `;
+
+            list.appendChild(div);
+
+        });
+
+        updateSummary();
+
+    }
+
+    function completeSubject(index) {
+
+        subjects[index].completed = !subjects[index].completed;
+
+        displaySubjects();
+
+    }
+
+    function deleteSubject(index) {
+
+        subjects.splice(index, 1);
+
+        displaySubjects();
+
+    }
+
+    function updateSummary() {
+
+        let total = subjects.reduce((sum, subject) => {
+
+            return sum + subject.hours;
+
+        }, 0);
+
+        let completed = subjects.filter(subject => subject.completed).length;
+
+        document.getElementById("summary").innerHTML = `
+            Total Study Hours: ${total}<br>
+            Completed Subjects: ${completed}/${subjects.length}
+        `;
+
+    }
+
+</script>
+
+</body>
+</html>
