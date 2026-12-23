@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Expense Splitter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 380px;
+            max-width: 100%;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #0369a1;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin: 8px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        .person {
+            background: #f0f9ff;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .delete {
+            background: #dc2626;
+            padding: 7px 12px;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: #047857;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💰 Expense Splitter</h1>
+
+        <p>Split your expenses with friends!</p>
+
+        <input type="text" id="name" placeholder="Enter person's name">
+
+        <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01">
+
+        <button onclick="addPerson()">Add Expense</button>
+
+        <div id="people"></div>
+
+        <button onclick="calculateExpense()">Calculate Split</button>
+
+        <button onclick="resetAll()">Reset</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let expenses = [];
+
+        // Add Person
+        function addPerson() {
+
+            let name = document.getElementById("name").value.trim();
+
+            let amountValue = document.getElementById("amount").value;
+
+            let amount = Number(amountValue);
+
+            if (name === "" || amountValue === "" || !Number.isFinite(amount) || amount <= 0) {
+
+                alert("Please enter a valid name and amount!");
+
+                return;
+            }
+
+            expenses.push({
+                name: name,
+                amount: amount
+            });
+
+            document.getElementById("name").value = "";
+            document.getElementById("amount").value = "";
+
+            displayPeople();
+
+            document.getElementById("result").innerHTML = "";
+
+        }
+
+        // Display Expenses
+        function displayPeople() {
+
+            let people = document.getElementById("people");
+
+            people.innerHTML = "";
+
+            expenses.forEach((person, index) => {
+
+                let div = document.createElement("div");
+
+                div.className = "person";
+
+                let details = document.createElement("span");
+
+                details.innerText = person.name + " - ₹" + person.amount.toFixed(2);
+
+                let deleteBtn = document.createElement("button");
+
+                deleteBtn.innerText = "Delete";
+
+                deleteBtn.className = "delete";
+
+                deleteBtn.onclick = function () {
+                    deletePerson(index);
+                };
+
+                div.appendChild(details);
+
+                div.appendChild(document.createElement("br"));
+
+                div.appendChild(deleteBtn);
+
+                people.appendChild(div);
+
+            });
+
+        }
+
+        // Calculate Expense
+        function calculateExpense() {
+
+            if (expenses.length === 0) {
+
+                alert("Please add expenses first!");
+
+                return;
+            }
+
+            let total = expenses.reduce((sum, person) =>
+                sum + person.amount, 0);
+
+            let average = total / expenses.length;
+
+            let result = document.getElementById("result");
+
+            result.innerHTML = `
+                <h3>Expense Summary</h3>
+
+                <p>Total Expense: ₹${total.toFixed(2)}</p>
+
+                <p>Number of People: ${expenses.length}</p>
+
+                <p>Each Person Should Pay: ₹${average.toFixed(2)}</p>
+
+                <hr>
+            `;
+
+            expenses.forEach(person => {
+
+                let difference = person.amount - average;
+
+                let message = difference > 0
+                    ? "Should Receive ₹" + difference.toFixed(2)
+                    : difference < 0
+                    ? "Should Pay ₹" + Math.abs(difference).toFixed(2)
+                    : "Settled";
+
+                let p = document.createElement("p");
+
+                p.innerText = person.name + ": " + message;
+
+                result.appendChild(p);
+
+            });
+
+        }
+
+        // Delete Person
+        function deletePerson(index) {
+
+            expenses.splice(index, 1);
+
+            displayPeople();
+
+            document.getElementById("result").innerHTML = "";
+
+        }
+
+        // Reset Everything
+        function resetAll() {
+
+            expenses = [];
+
+            document.getElementById("people").innerHTML = "";
+
+            document.getElementById("result").innerHTML = "";
+
+            document.getElementById("name").value = "";
+
+            document.getElementById("amount").value = "";
+
+        }
+
+    </script>
+
+</body>
+</html>
