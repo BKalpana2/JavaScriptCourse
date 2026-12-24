@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Parking Finder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            max-width: 100%;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #0369a1;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 8px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        .slots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .slot {
+            padding: 15px 5px;
+            border-radius: 8px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        .occupied {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .remove {
+            background: #dc2626;
+            font-size: 12px;
+        }
+
+        #summary {
+            color: #0369a1;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚗 Smart Parking</h1>
+
+        <p>Find your parking space easily!</p>
+
+        <input
+            type="text"
+            id="vehicle"
+            placeholder="Enter vehicle number"
+        >
+
+        <button onclick="parkVehicle()">Park Vehicle</button>
+
+        <div class="slots" id="parkingSlots"></div>
+
+        <div id="summary"></div>
+
+    </div>
+
+    <script>
+
+        // Create 6 Parking Slots
+
+        let slots = [
+            null, null, null,
+            null, null, null
+        ];
+
+        // Display Parking Slots
+
+        function displaySlots() {
+
+            let container = document.getElementById("parkingSlots");
+
+            container.innerHTML = "";
+
+            slots.forEach((vehicle, index) => {
+
+                let div = document.createElement("div");
+
+                div.className = vehicle ? "slot occupied" : "slot";
+
+                if (vehicle) {
+
+                    div.innerHTML = `
+                        Slot ${index + 1}<br>
+                        🚗 ${vehicle}
+                        <br>
+                        <button class="remove" onclick="removeVehicle(${index})">
+                            Remove
+                        </button>
+                    `;
+
+                } else {
+
+                    div.innerHTML = `
+                        Slot ${index + 1}<br>
+                        Available
+                    `;
+
+                }
+
+                container.appendChild(div);
+
+            });
+
+            let available = slots.filter(slot => slot === null).length;
+
+            let occupied = slots.length - available;
+
+            document.getElementById("summary").innerHTML = `
+                Available Slots: ${available}<br>
+                Occupied Slots: ${occupied}<br>
+                Total Slots: ${slots.length}
+            `;
+
+        }
+
+        // Park Vehicle
+
+        function parkVehicle() {
+
+            let vehicle = document.getElementById("vehicle").value.trim().toUpperCase();
+
+            if (vehicle === "") {
+
+                alert("Please enter vehicle number!");
+
+                return;
+            }
+
+            if (slots.includes(vehicle)) {
+
+                alert("This vehicle is already parked!");
+
+                return;
+            }
+
+            let index = slots.indexOf(null);
+
+            if (index === -1) {
+
+                alert("Sorry! Parking is Full.");
+
+                return;
+            }
+
+            slots[index] = vehicle;
+
+            document.getElementById("vehicle").value = "";
+
+            displaySlots();
+
+            alert("Vehicle Parked Successfully! 🎉");
+
+        }
+
+        // Remove Vehicle
+
+        function removeVehicle(index) {
+
+            slots[index] = null;
+
+            displaySlots();
+
+            alert("Vehicle Removed Successfully!");
+
+        }
+
+        // Initial Display
+
+        displaySlots();
+
+    </script>
+
+</body>
+</html>
