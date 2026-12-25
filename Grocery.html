@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Grocery List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ccc;
+            text-align: center;
+        }
+
+        h1 {
+            color: #15803d;
+        }
+
+        input {
+            width: 90%;
+            padding: 11px;
+            margin: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 7px;
+            background: #16a34a;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #166534;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background: #f0fdf4;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .purchased {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        #total {
+            color: #15803d;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 Grocery List</h1>
+    <p>Manage your shopping easily!</p>
+
+    <input type="text" id="itemName" placeholder="Enter item name">
+
+    <input type="number" id="itemPrice" placeholder="Enter price">
+
+    <button onclick="addItem()">Add Item</button>
+
+    <ul id="groceryList"></ul>
+
+    <div id="total">Total: ₹0</div>
+
+</div>
+
+<script>
+
+    let groceries = [];
+
+    function addItem() {
+
+        let name = document.getElementById("itemName").value.trim();
+        let price = Number(document.getElementById("itemPrice").value);
+
+        if (name === "" || document.getElementById("itemPrice").value === "" || price <= 0) {
+            alert("Please enter a valid item name and price!");
+            return;
+        }
+
+        let item = {
+            name: name,
+            price: price,
+            purchased: false
+        };
+
+        groceries.push(item);
+
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemPrice").value = "";
+
+        displayItems();
+    }
+
+    function displayItems() {
+
+        let list = document.getElementById("groceryList");
+
+        list.innerHTML = "";
+
+        groceries.forEach((item, index) => {
+
+            let li = document.createElement("li");
+
+            li.innerHTML = `
+                <span class="${item.purchased ? 'purchased' : ''}">
+                    ${item.name} - ₹${item.price}
+                </span>
+
+                <div>
+                    <button onclick="markPurchased(${index})">
+                        ✓
+                    </button>
+
+                    <button class="delete" onclick="deleteItem(${index})">
+                        ✕
+                    </button>
+                </div>
+            `;
+
+            list.appendChild(li);
+
+        });
+
+        let total = groceries.reduce((sum, item) => {
+            return sum + item.price;
+        }, 0);
+
+        document.getElementById("total").innerText =
+            "Total: ₹" + total.toFixed(2);
+    }
+
+    function markPurchased(index) {
+
+        groceries[index].purchased = !groceries[index].purchased;
+
+        displayItems();
+    }
+
+    function deleteItem(index) {
+
+        groceries.splice(index, 1);
+
+        displayItems();
+    }
+
+</script>
+
+</body>
+</html>
