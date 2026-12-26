@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Quiz App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🧠 Quiz Application</h2>
+
+    <h3 id="question">Question</h3>
+
+    <div id="options"></div>
+
+    <p id="result"></p>
+
+    <button id="restart" onclick="restartQuiz()" style="display:none">
+        Restart Quiz
+    </button>
+
+</div>
+
+<script>
+
+    let questions = [
+        {
+            question: "Which language is used for web development?",
+            options: ["Java", "HTML", "Python", "C"],
+            answer: "HTML"
+        },
+        {
+            question: "Which keyword declares a variable in JavaScript?",
+            options: ["let", "print", "display", "echo"],
+            answer: "let"
+        },
+        {
+            question: "Which company developed JavaScript?",
+            options: ["Google", "Microsoft", "Netscape", "Apple"],
+            answer: "Netscape"
+        },
+        {
+            question: "Which symbol is used for comments in JavaScript?",
+            options: ["//", "##", "<!--", "**"],
+            answer: "//"
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function showQuestion() {
+
+        let q = questions[currentQuestion];
+
+        document.getElementById("question").innerText = q.question;
+
+        let options = document.getElementById("options");
+
+        options.innerHTML = "";
+
+        q.options.forEach(option => {
+
+            let button = document.createElement("button");
+
+            button.innerText = option;
+
+            button.onclick = () => checkAnswer(option);
+
+            options.appendChild(button);
+
+        });
+
+    }
+
+    function checkAnswer(selected) {
+
+        if (selected === questions[currentQuestion].answer) {
+            score++;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+
+    }
+
+    function showResult() {
+
+        document.getElementById("question").innerText =
+            "Quiz Completed! 🎉";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("result").innerText =
+            "Your Score: " + score + " / " + questions.length;
+
+        document.getElementById("restart").style.display = "block";
+
+    }
+
+    function restartQuiz() {
+
+        currentQuestion = 0;
+        score = 0;
+
+        document.getElementById("result").innerText = "";
+
+        document.getElementById("restart").style.display = "none";
+
+        showQuestion();
+
+    }
+
+    showQuestion();
+
+</script>
+
+</body>
+</html>
