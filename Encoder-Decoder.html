@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secret Message Encoder</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0e7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #4338ca;
+        }
+
+        textarea {
+            width: 95%;
+            height: 90px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            margin: 10px 0;
+            resize: none;
+        }
+
+        button {
+            background: #4338ca;
+            color: white;
+            border: none;
+            padding: 11px 15px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #312e81;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🔐 Secret Message</h2>
+
+    <p>Enter your message below</p>
+
+    <textarea id="input" placeholder="Type your message..."></textarea>
+
+    <br>
+
+    <button onclick="encode()">Encode</button>
+
+    <button onclick="decode()">Decode</button>
+
+    <textarea id="output" placeholder="Your result appears here..." readonly></textarea>
+
+    <br>
+
+    <button onclick="copyText()">Copy Result</button>
+
+    <button onclick="clearText()">Clear</button>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+    function encode() {
+
+        let text = document.getElementById("input").value;
+
+        if (text.trim() === "") {
+            alert("Please enter a message!");
+            return;
+        }
+
+        let result = btoa(unescape(encodeURIComponent(text)));
+
+        document.getElementById("output").value = result;
+
+        document.getElementById("message").innerText =
+            "Message encoded successfully! 🎉";
+
+    }
+
+    function decode() {
+
+        let text = document.getElementById("input").value;
+
+        try {
+
+            let result = decodeURIComponent(
+                escape(atob(text.trim()))
+            );
+
+            document.getElementById("output").value = result;
+
+            document.getElementById("message").innerText =
+                "Message decoded successfully! 🎉";
+
+        } catch {
+
+            document.getElementById("message").innerText =
+                "Invalid secret message!";
+
+        }
+
+    }
+
+    function copyText() {
+
+        let text = document.getElementById("output").value;
+
+        if (text === "") {
+            alert("Nothing to copy!");
+            return;
+        }
+
+        navigator.clipboard.writeText(text);
+
+        document.getElementById("message").innerText =
+            "Copied successfully!";
+
+    }
+
+    function clearText() {
+
+        document.getElementById("input").value = "";
+        document.getElementById("output").value = "";
+        document.getElementById("message").innerText = "";
+
+    }
+
+</script>
+
+</body>
+</html>
