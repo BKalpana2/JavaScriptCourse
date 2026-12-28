@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Mood Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fce7f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #ccc;
+        }
+
+        h2 {
+            color: #db2777;
+        }
+
+        .moods {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .moods button {
+            font-size: 27px;
+            background: #fce7f3;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .moods button:hover {
+            background: #f9a8d4;
+        }
+
+        textarea {
+            width: 90%;
+            height: 60px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        .action {
+            background: #db2777;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+
+        .history {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .history p {
+            background: #fce7f3;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>😊 My Mood Tracker</h2>
+
+    <p>How are you feeling today?</p>
+
+    <div class="moods">
+
+        <button onclick="selectMood('Happy 😊')">😊</button>
+
+        <button onclick="selectMood('Sad 😢')">😢</button>
+
+        <button onclick="selectMood('Excited 🤩')">🤩</button>
+
+        <button onclick="selectMood('Angry 😡')">😡</button>
+
+        <button onclick="selectMood('Relaxed 😌')">😌</button>
+
+    </div>
+
+    <p id="selected">Select your mood</p>
+
+    <textarea id="note"
+        placeholder="Write about your day..."></textarea>
+
+    <br>
+
+    <button class="action" onclick="saveMood()">
+        Save Mood
+    </button>
+
+    <button class="action" onclick="clearHistory()">
+        Clear History
+    </button>
+
+    <p id="message"></p>
+
+    <div class="history">
+
+        <h3>📅 Mood History</h3>
+
+        <div id="history"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+    let currentMood = "";
+
+    let moods = [];
+
+    function selectMood(mood) {
+
+        currentMood = mood;
+
+        document.getElementById("selected").innerText =
+            "Selected Mood: " + mood;
+
+        document.getElementById("message").innerText = "";
+
+    }
+
+    function saveMood() {
+
+        if (currentMood === "") {
+
+            alert("Please select your mood!");
+
+            return;
+
+        }
+
+        let note = document.getElementById("note").value;
+
+        let today = new Date().toLocaleDateString();
+
+        let moodData = {
+            mood: currentMood,
+            note: note,
+            date: today
+        };
+
+        moods.push(moodData);
+
+        displayHistory();
+
+        document.getElementById("note").value = "";
+
+        document.getElementById("selected").innerText =
+            "Select your mood";
+
+        document.getElementById("message").innerText =
+            "Mood saved successfully! 🎉";
+
+        currentMood = "";
+
+    }
+
+    function displayHistory() {
+
+        let history = document.getElementById("history");
+
+        history.innerHTML = "";
+
+        moods.forEach(item => {
+
+            let p = document.createElement("p");
+
+            p.innerText =
+                item.date + " - " + item.mood +
+                (item.note ? " | " + item.note : "");
+
+            history.appendChild(p);
+
+        });
+
+    }
+
+    function clearHistory() {
+
+        moods = [];
+
+        displayHistory();
+
+        document.getElementById("message").innerText =
+            "History cleared!";
+
+    }
+
+</script>
+
+</body>
+</html>
