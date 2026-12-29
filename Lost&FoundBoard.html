@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost & Found Board</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0369a1;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        .item {
+            background: #f0f9ff;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #0284c7;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        #items {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🔎 Lost & Found Board</h2>
+
+    <input type="text" id="name"
+           placeholder="Enter item name">
+
+    <input type="text" id="location"
+           placeholder="Enter location">
+
+    <select id="type">
+        <option value="Lost">Lost Item</option>
+        <option value="Found">Found Item</option>
+    </select>
+
+    <button onclick="addItem()">Add Report</button>
+
+    <hr>
+
+    <input type="text" id="search"
+           placeholder="Search items..."
+           oninput="displayItems()">
+
+    <div id="items"></div>
+
+</div>
+
+<script>
+
+    let reports = [];
+
+    function addItem() {
+
+        let name = document.getElementById("name").value.trim();
+
+        let location = document.getElementById("location").value.trim();
+
+        let type = document.getElementById("type").value;
+
+        if (name === "" || location === "") {
+            alert("Please fill all details!");
+            return;
+        }
+
+        let report = {
+            id: Date.now(),
+            name: name,
+            location: location,
+            type: type
+        };
+
+        reports.push(report);
+
+        document.getElementById("name").value = "";
+        document.getElementById("location").value = "";
+
+        displayItems();
+
+    }
+
+    function displayItems() {
+
+        let search = document.getElementById("search")
+            .value.toLowerCase();
+
+        let container = document.getElementById("items");
+
+        container.innerHTML = "";
+
+        let filtered = reports.filter(item =>
+            item.name.toLowerCase().includes(search)
+        );
+
+        if (filtered.length === 0) {
+            container.innerHTML = "<p>No items found!</p>";
+            return;
+        }
+
+        filtered.forEach(item => {
+
+            let div = document.createElement("div");
+
+            div.className = "item";
+
+            let title = document.createElement("h3");
+            title.textContent = item.name;
+
+            let details = document.createElement("p");
+            details.textContent =
+                item.type + " | Location: " + item.location;
+
+            let button = document.createElement("button");
+            button.className = "delete";
+            button.textContent = "Delete";
+
+            button.onclick = function() {
+                deleteItem(item.id);
+            };
+
+            div.appendChild(title);
+            div.appendChild(details);
+            div.appendChild(button);
+
+            container.appendChild(div);
+
+        });
+
+    }
+
+    function deleteItem(id) {
+
+        reports = reports.filter(item => item.id !== id);
+
+        displayItems();
+
+    }
+
+    displayItems();
+
+</script>
+
+</body>
+</html>
