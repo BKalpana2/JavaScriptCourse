@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 330px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #0284c7;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: #15803d;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>⚡ Electricity Bill Calculator</h2>
+
+    <p>Enter electricity units consumed</p>
+
+    <input type="number" id="units"
+           placeholder="Enter units consumed" min="0">
+
+    <br>
+
+    <button onclick="calculateBill()">Calculate Bill</button>
+
+    <button onclick="resetBill()">Reset</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+    function calculateBill() {
+
+        let units = document.getElementById("units").value;
+
+        if (units === "" || Number(units) < 0) {
+            alert("Please enter valid units!");
+            return;
+        }
+
+        units = Number(units);
+
+        let bill = 0;
+
+        if (units <= 100) {
+
+            bill = units * 2;
+
+        } else if (units <= 200) {
+
+            bill = (100 * 2) + ((units - 100) * 3);
+
+        } else {
+
+            bill = (100 * 2) +
+                   (100 * 3) +
+                   ((units - 200) * 5);
+
+        }
+
+        document.getElementById("result").innerHTML =
+
+            "Units Consumed: " + units + "<br>" +
+
+            "Total Electricity Bill: ₹" + bill.toFixed(2) +
+
+            "<br>Thank You! ⚡";
+
+    }
+
+    function resetBill() {
+
+        document.getElementById("units").value = "";
+
+        document.getElementById("result").innerHTML = "";
+
+    }
+
+</script>
+
+</body>
+</html>
