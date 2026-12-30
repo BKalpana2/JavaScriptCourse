@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Parking System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 370px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #0369a1;
+        }
+
+        .parking {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .slot {
+            padding: 20px 5px;
+            border-radius: 8px;
+            color: white;
+            background: #16a34a;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+
+        .booked {
+            background: #dc2626;
+        }
+
+        .slot:hover {
+            opacity: 0.8;
+        }
+
+        .stats {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        #message {
+            font-weight: bold;
+            color: #0369a1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🚗 Smart Parking System</h2>
+
+    <p>Select a parking slot</p>
+
+    <div class="stats">
+        <span id="available">Available: 6</span>
+        <br><br>
+        <span id="occupied">Occupied: 0</span>
+    </div>
+
+    <div class="parking" id="parking"></div>
+
+    <p id="message">Welcome! Choose your parking slot.</p>
+
+</div>
+
+<script>
+
+    let slots = [
+        false, false, false,
+        false, false, false
+    ];
+
+    function displaySlots() {
+
+        let parking = document.getElementById("parking");
+
+        parking.innerHTML = "";
+
+        slots.forEach((booked, index) => {
+
+            let button = document.createElement("button");
+
+            button.className = booked ? "slot booked" : "slot";
+
+            button.innerText = booked
+                ? "P" + (index + 1) + "\nBooked"
+                : "P" + (index + 1) + "\nAvailable";
+
+            button.onclick = function() {
+
+                slots[index] = !slots[index];
+
+                document.getElementById("message").innerText =
+                    slots[index]
+                    ? "Parking slot " + (index + 1) + " booked!"
+                    : "Parking slot " + (index + 1) + " released!";
+
+                displaySlots();
+
+            };
+
+            parking.appendChild(button);
+
+        });
+
+        let occupied = slots.filter(slot => slot).length;
+
+        document.getElementById("occupied").innerText =
+            "Occupied: " + occupied;
+
+        document.getElementById("available").innerText =
+            "Available: " + (slots.length - occupied);
+
+    }
+
+    displaySlots();
+
+</script>
+
+</div>
+
+</body>
+</html>
