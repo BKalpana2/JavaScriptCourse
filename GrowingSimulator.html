@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Virtual Plant Simulator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #dcfce7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 340px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #15803d;
+        }
+
+        #plant {
+            font-size: 85px;
+            margin: 20px;
+        }
+
+        .progress-box {
+            background: #ddd;
+            height: 18px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progress {
+            background: #22c55e;
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            background: #166534;
+        }
+
+        #message {
+            color: #15803d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🌱 Virtual Plant Simulator</h2>
+
+    <p>Water your plant and help it grow!</p>
+
+    <div id="plant">🌰</div>
+
+    <h3 id="stage">Stage: Seed</h3>
+
+    <div class="progress-box">
+        <div id="progress"></div>
+    </div>
+
+    <p id="percentage">Growth: 0%</p>
+
+    <button onclick="waterPlant()">💧 Water Plant</button>
+
+    <button onclick="restart()">Restart</button>
+
+    <p id="message">Your plant needs water!</p>
+
+</div>
+
+<script>
+
+    let growth = 0;
+
+    function waterPlant() {
+
+        if (growth >= 100) {
+            document.getElementById("message").innerText =
+                "🎉 Your plant is fully grown!";
+            return;
+        }
+
+        growth += 20;
+
+        if (growth > 100) {
+            growth = 100;
+        }
+
+        updatePlant();
+
+    }
+
+    function updatePlant() {
+
+        let plant = document.getElementById("plant");
+
+        let stage = document.getElementById("stage");
+
+        if (growth === 0) {
+
+            plant.innerText = "🌰";
+            stage.innerText = "Stage: Seed";
+
+        } else if (growth <= 40) {
+
+            plant.innerText = "🌱";
+            stage.innerText = "Stage: Small Plant";
+
+        } else if (growth <= 80) {
+
+            plant.innerText = "🌿";
+            stage.innerText = "Stage: Growing Plant";
+
+        } else {
+
+            plant.innerText = "🌳";
+            stage.innerText = "Stage: Fully Grown";
+
+        }
+
+        document.getElementById("progress").style.width =
+            growth + "%";
+
+        document.getElementById("percentage").innerText =
+            "Growth: " + growth + "%";
+
+        document.getElementById("message").innerText =
+            growth === 100
+            ? "🎉 Congratulations! Your plant has grown!"
+            : "Great job! Keep watering your plant.";
+
+    }
+
+    function restart() {
+
+        growth = 0;
+
+        updatePlant();
+
+    }
+
+</script>
+
+</body>
+</html>
