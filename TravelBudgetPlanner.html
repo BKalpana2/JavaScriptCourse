@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Budget Planner</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #0284c7;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 3px;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        .expense {
+            background: #f0f9ff;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        #result {
+            color: #15803d;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        .delete {
+            background: #dc2626;
+            float: right;
+            margin: 0;
+            padding: 5px 9px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>✈️ Travel Budget Planner</h2>
+
+    <input type="number" id="budget"
+           placeholder="Enter total travel budget">
+
+    <button onclick="setBudget()">Set Budget</button>
+
+    <hr>
+
+    <input type="text" id="expenseName"
+           placeholder="Expense name">
+
+    <input type="number" id="amount"
+           placeholder="Enter amount">
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h3>Expense History</h3>
+
+    <div id="expenses"></div>
+
+    <hr>
+
+    <div id="result"></div>
+
+    <button onclick="resetAll()">Reset All</button>
+
+</div>
+
+<script>
+
+    let budget = 0;
+    let expenses = [];
+
+    function setBudget() {
+
+        let value = Number(
+            document.getElementById("budget").value
+        );
+
+        if (value <= 0) {
+            alert("Enter a valid budget!");
+            return;
+        }
+
+        budget = value;
+
+        updateDisplay();
+
+    }
+
+    function addExpense() {
+
+        let name = document.getElementById("expenseName").value.trim();
+
+        let amount = Number(
+            document.getElementById("amount").value
+        );
+
+        if (budget === 0) {
+            alert("Please set your budget first!");
+            return;
+        }
+
+        if (name === "" || amount <= 0) {
+            alert("Enter valid expense details!");
+            return;
+        }
+
+        expenses.push({
+            id: Date.now(),
+            name: name,
+            amount: amount
+        });
+
+        document.getElementById("expenseName").value = "";
+        document.getElementById("amount").value = "";
+
+        updateDisplay();
+
+    }
+
+    function updateDisplay() {
+
+        let total = expenses.reduce(
+            (sum, item) => sum + item.amount, 0
+        );
+
+        let remaining = budget - total;
+
+        let container = document.getElementById("expenses");
+
+        container.innerHTML = "";
+
+        expenses.forEach(item => {
+
+            let div = document.createElement("div");
+
+            div.className = "expense";
+
+            let name = document.createElement("span");
+
+            name.textContent = item.name + " - ₹" + item.amount;
+
+            let button = document.createElement("button");
+
+            button.textContent = "X";
+
+            button.className = "delete";
+
+            button.onclick = () => deleteExpense(item.id);
+
+            div.appendChild(name);
+
+            div.appendChild(button);
+
+            container.appendChild(div);
+
+        });
+
+        document.getElementById("result").innerHTML =
+
+            "Total Budget: ₹" + budget + "<br>" +
+
+            "Total Expenses: ₹" + total + "<br>" +
+
+            "Remaining Budget: ₹" + remaining;
+
+        document.getElementById("result").style.color =
+            remaining < 0 ? "red" : "#15803d";
+
+    }
+
+    function deleteExpense(id) {
+
+        expenses = expenses.filter(item => item.id !== id);
+
+        updateDisplay();
+
+    }
+
+    function resetAll() {
+
+        budget = 0;
+
+        expenses = [];
+
+        document.getElementById("budget").value = "";
+
+        document.getElementById("expenses").innerHTML = "";
+
+        document.getElementById("result").innerHTML = "";
+
+    }
+
+</script>
+
+</div>
+
+</body>
+</html>
