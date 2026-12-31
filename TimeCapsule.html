@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Time Capsule</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #ede9fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px #aaa;
+        }
+
+        h2 {
+            color: #7c3aed;
+        }
+
+        textarea, input {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 90px;
+            resize: none;
+        }
+
+        button {
+            background: #7c3aed;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #5b21b6;
+        }
+
+        .capsule {
+            background: #f3e8ff;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📦 Digital Time Capsule</h2>
+
+    <p>Write a message for your future self!</p>
+
+    <textarea id="note"
+        placeholder="Dear Future Me..."></textarea>
+
+    <input type="date" id="date">
+
+    <button onclick="saveCapsule()">Save Capsule</button>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <h3>My Time Capsules</h3>
+
+    <div id="capsules"></div>
+
+</div>
+
+<script>
+
+    let capsules = [];
+
+    document.getElementById("date").min =
+        new Date().toLocaleDateString("en-CA");
+
+    function saveCapsule() {
+
+        let note = document.getElementById("note").value.trim();
+
+        let date = document.getElementById("date").value;
+
+        if (note === "" || date === "") {
+            alert("Please enter a message and date!");
+            return;
+        }
+
+        let selectedDate = new Date(date + "T00:00:00");
+
+        let today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (selectedDate < today) {
+            alert("Please select today or a future date!");
+            return;
+        }
+
+        capsules.push({
+            id: Date.now(),
+            note: note,
+            date: date
+        });
+
+        document.getElementById("note").value = "";
+        document.getElementById("date").value = "";
+
+        document.getElementById("message").innerText =
+            "Your time capsule is saved! 🎉";
+
+        displayCapsules();
+
+    }
+
+    function displayCapsules() {
+
+        let container = document.getElementById("capsules");
+
+        container.innerHTML = "";
+
+        capsules.forEach(item => {
+
+            let div = document.createElement("div");
+
+            div.className = "capsule";
+
+            let heading = document.createElement("h4");
+
+            heading.textContent = "📦 Unlock Date: " + item.date;
+
+            let button = document.createElement("button");
+
+            button.textContent = "Open Capsule";
+
+            button.onclick = () => openCapsule(item);
+
+            let deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+
+            deleteButton.className = "delete";
+
+            deleteButton.onclick = () => deleteCapsule(item.id);
+
+            div.appendChild(heading);
+            div.appendChild(button);
+            div.appendChild(deleteButton);
+
+            container.appendChild(div);
+
+        });
+
+    }
+
+    function openCapsule(item) {
+
+        let today = new Date();
+
+        today.setHours(0, 0, 0, 0);
+
+        let unlockDate = new Date(item.date + "T00:00:00");
+
+        if (today < unlockDate) {
+
+            alert("🔒 This capsule is still locked!");
+
+        } else {
+
+            alert("💌 Your Message:\n\n" + item.note);
+
+        }
+
+    }
+
+    function deleteCapsule(id) {
+
+        capsules = capsules.filter(item => item.id !== id);
+
+        displayCapsules();
+
+    }
+
+</script>
+
+</div>
+
+</body>
+</html>
